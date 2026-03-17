@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>基金估值系统 (FVS)</title>
+    <style>
+      body { font-family: 'Microsoft YaHei', sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+      .card { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
+      input, button, select { padding: 8px; font-size: 16px; }
+      button { cursor: pointer; background-color: #007bff; color: white; border: none; }
+      button:hover { background-color: #0056b3; }
+      #result { margin-top: 20px; }
+      .error { color: red; }
+      .success { color: green; }
+    </style>
+  </head>
+  <body>
+    <h1>基金估值系统 (FVS)</h1>
+    
+    <div class="card">
+      <h2>基金估值查询</h2>
+      <input type="text" id="fund-code" placeholder="输入基金代码 (例如: 000311)" />
+      <button id="check-btn">查询估值</button>
+      <div id="valuation-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>市场数据查询</h2>
+      <input type="text" id="market-symbol" placeholder="输入代码 (例如: 510300)" />
+      <select id="market-type">
+        <option value="etf">ETF (场内基金)</option>
+        <option value="index">指数</option>
+      </select>
+      <button id="market-btn">获取行情</button>
+      <div id="market-result"></div>
+    </div>
+
+    <script type="module" src="/src/app_bootstrap.ts"></script>
+  </body>
+</html>
